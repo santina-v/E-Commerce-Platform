@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — ShopSphere</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div id="siteHeader"></div>
+
+  <main class="main-content">
+    <div class="container">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px;">
+        <h1 style="margin:0;">Admin Dashboard</h1>
+        <div style="display:flex;gap:10px;">
+          <button type="button" class="btn btn-primary" id="tabProductsBtn">Products</button>
+          <button type="button" class="btn btn-outline" id="tabOrdersBtn">Orders</button>
+        </div>
+      </div>
+
+      <!-- Sales Stats -->
+      <section class="stats-grid" id="adminStatsGrid"></section>
+
+      <!-- Products Panel -->
+      <section id="adminProductsPanel">
+        <div class="card" style="margin-bottom:24px;">
+          <h2 id="productFormTitle" style="margin-top:0;font-size:1.15rem;">Add New Product</h2>
+          <form id="adminProductForm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;">
+            <input type="hidden" id="prodEditId" />
+            <div class="form-group"><label>Product Name</label><input id="prodName" class="form-control" required /></div>
+            <div class="form-group"><label>Brand</label><input id="prodBrand" class="form-control" required /></div>
+            <div class="form-group"><label>Category</label><select id="prodCategory" class="form-control" required></select></div>
+            <div class="form-group"><label>Price (₹)</label><input id="prodPrice" type="number" min="0" class="form-control" required /></div>
+            <div class="form-group"><label>MRP (₹)</label><input id="prodMrp" type="number" min="0" class="form-control" required /></div>
+            <div class="form-group"><label>Stock</label><input id="prodStock" type="number" min="0" class="form-control" value="20" required /></div>
+            <div class="form-group" style="grid-column:1/-1;"><label>Image Path or URLs (comma-separated)</label><input id="prodImages" class="form-control" placeholder="/images/products/my-product.jpg" /></div>
+            <div class="form-group" style="grid-column:1/-1;"><label>Description</label><textarea id="prodDesc" class="form-control" rows="2"></textarea></div>
+            <div style="grid-column:1/-1;display:flex;align-items:center;gap:16px;">
+              <label class="filter-option" style="margin:0;"><input type="checkbox" id="prodDeal" /> Feature in Today's Deals</label>
+              <button type="submit" class="btn btn-primary" id="saveProdBtn">Save Product</button>
+              <button type="button" class="btn btn-outline" id="cancelEditBtn" style="display:none;">Cancel Edit</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2 style="margin-top:0;font-size:1.15rem;">Catalog Inventory</h2>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Product</th>
+                  <th>Brand</th>
+                  <th>Price / MRP</th>
+                  <th>Stock</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminProductsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Orders Panel -->
+      <section id="adminOrdersPanel" style="display:none;">
+        <div class="card">
+          <h2 style="margin-top:0;font-size:1.15rem;">All Customer Orders</h2>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Order #</th>
+                  <th>Customer</th>
+                  <th>Items</th>
+                  <th>Total</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="adminOrdersBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="siteFooter"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

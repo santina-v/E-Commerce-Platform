@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Details — ShopSphere</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div id="siteHeader"></div>
+
+  <main class="main-content">
+    <div class="container">
+      <nav id="breadcrumb" style="font-size:0.85rem;color:var(--muted);margin-bottom:14px;"></nav>
+
+      <div id="productDetailHost"></div>
+
+      <!-- Reviews Section -->
+      <section class="reviews-layout" id="reviewsSection" style="display:none;" aria-labelledby="reviewsHeading">
+        <div>
+          <h2 id="reviewsHeading" style="margin-top:0;">Customer Reviews</h2>
+          <div id="ratingSummaryBox" style="margin-bottom:18px;"></div>
+          <div id="ratingBarsBox"></div>
+        </div>
+        <div>
+          <div id="reviewFormBox" style="margin-bottom:24px;"></div>
+          <div id="reviewsList"></div>
+        </div>
+      </section>
+
+      <!-- Similar Products -->
+      <section style="margin-top:32px;" aria-labelledby="similarHeading">
+        <div class="section-header">
+          <h2 class="section-title" id="similarHeading">Similar Products</h2>
+        </div>
+        <div class="product-grid" id="similarGrid"></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="siteFooter"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/product.js"></script>
+</body>
+</html>

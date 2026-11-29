@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account — ShopSphere</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div id="siteHeader"></div>
+
+  <main class="main-content">
+    <div class="container">
+      <div class="card auth-card">
+        <h1 style="margin-top:0;font-size:1.5rem;">Create Your Account</h1>
+        <form id="registerForm" novalidate>
+          <div class="form-group">
+            <label for="regName">Full Name</label>
+            <input id="regName" type="text" class="form-control" placeholder="Alex Morgan" required />
+          </div>
+          <div class="form-group">
+            <label for="regEmail">Email Address</label>
+            <input id="regEmail" type="email" class="form-control" placeholder="you@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="regPhone">Phone (Optional)</label>
+            <input id="regPhone" type="tel" class="form-control" placeholder="9876543210" />
+          </div>
+          <div class="form-group">
+            <label for="regPassword">Password (min 6 characters)</label>
+            <input id="regPassword" type="password" class="form-control" minlength="6" required />
+          </div>
+          <div id="authError" class="form-error" style="margin-bottom:12px;"></div>
+          <button type="submit" class="btn btn-primary btn-lg btn-block">Create Account</button>
+        </form>
+
+        <p style="text-align:center;margin-top:16px;font-size:0.9rem;">
+          Already have an account? <a href="/login.html" style="color:var(--primary);font-weight:600;">Sign In</a>
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <div id="siteFooter"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

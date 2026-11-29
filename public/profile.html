@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile &amp; Addresses — ShopSphere</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div id="siteHeader"></div>
+
+  <main class="main-content">
+    <div class="container" style="max-width:1040px;">
+      <h1 style="margin-top:0;">My Profile &amp; Addresses</h1>
+
+      <div class="two-col-layout">
+        <div style="display:flex;flex-direction:column;gap:20px;">
+          <section class="card">
+            <h2 style="margin-top:0;font-size:1.15rem;">Account Details</h2>
+            <form id="profileForm">
+              <div class="form-group">
+                <label for="profName">Full Name</label>
+                <input id="profName" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label for="profEmail">Email</label>
+                <input id="profEmail" class="form-control" disabled />
+              </div>
+              <div class="form-group">
+                <label for="profPhone">Phone</label>
+                <input id="profPhone" class="form-control" />
+              </div>
+              <button type="submit" class="btn btn-primary">Save Profile</button>
+            </form>
+          </section>
+
+          <section class="card">
+            <h2 style="margin-top:0;font-size:1.15rem;">Change Password</h2>
+            <form id="passwordForm">
+              <div class="form-group">
+                <label for="currPass">Current Password</label>
+                <input id="currPass" type="password" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label for="newPass">New Password (min 6 chars)</label>
+                <input id="newPass" type="password" class="form-control" minlength="6" required />
+              </div>
+              <button type="submit" class="btn btn-outline">Update Password</button>
+            </form>
+          </section>
+        </div>
+
+        <section class="card">
+          <h2 style="margin-top:0;font-size:1.15rem;">Saved Addresses</h2>
+          <div id="addressesList" style="margin-bottom:18px;"></div>
+
+          <h3>Add New Address</h3>
+          <form id="addAddressForm">
+            <div class="form-group"><label>Full Name</label><input id="addrName" class="form-control" required /></div>
+            <div class="form-group"><label>Phone</label><input id="addrPhone" class="form-control" required /></div>
+            <div class="form-group"><label>Address Line 1</label><input id="addrLine1" class="form-control" required /></div>
+            <div class="form-group"><label>Address Line 2 (Optional)</label><input id="addrLine2" class="form-control" /></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+              <div class="form-group"><label>City</label><input id="addrCity" class="form-control" required /></div>
+              <div class="form-group"><label>State</label><input id="addrState" class="form-control" required /></div>
+            </div>
+            <div class="form-group"><label>Postal Code</label><input id="addrPin" class="form-control" required /></div>
+            <label class="filter-option" style="margin-bottom:12px;"><input type="checkbox" id="addrDefault" /> Set as default address</label>
+            <button type="submit" class="btn btn-primary btn-block">Save Address</button>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <div id="siteFooter"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/profile.js"></script>
+</body>
+</html>

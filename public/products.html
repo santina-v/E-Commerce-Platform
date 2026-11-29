@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop Products — ShopSphere</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div id="siteHeader"></div>
+
+  <main class="main-content">
+    <div class="container">
+      <div class="listing-layout">
+        <!-- Left Filter Sidebar -->
+        <aside class="filter-sidebar" aria-label="Product Filters">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+            <h2 style="margin:0;font-size:1.05rem;">Filters</h2>
+            <button type="button" id="clearFiltersBtn" class="btn btn-outline btn-sm">Clear All</button>
+          </div>
+
+          <div class="filter-group">
+            <h3>Category</h3>
+            <select id="filterCategory" class="form-control">
+              <option value="">All Categories</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <h3>Price Range (₹)</h3>
+            <div class="price-inputs">
+              <input type="number" id="filterMinPrice" class="form-control" placeholder="Min" min="0" />
+              <input type="number" id="filterMaxPrice" class="form-control" placeholder="Max" min="0" />
+            </div>
+            <button type="button" id="applyPriceBtn" class="btn btn-outline btn-sm btn-block" style="margin-top:8px;">Apply Price</button>
+          </div>
+
+          <div class="filter-group">
+            <h3>Customer Rating</h3>
+            <label class="filter-option"><input type="radio" name="ratingFilter" value="" checked /> Any Rating</label>
+            <label class="filter-option"><input type="radio" name="ratingFilter" value="4.5" /> 4.5★ &amp; above</label>
+            <label class="filter-option"><input type="radio" name="ratingFilter" value="4" /> 4.0★ &amp; above</label>
+            <label class="filter-option"><input type="radio" name="ratingFilter" value="3" /> 3.0★ &amp; above</label>
+          </div>
+
+          <div class="filter-group">
+            <h3>Availability &amp; Deals</h3>
+            <label class="filter-option"><input type="checkbox" id="filterInStock" /> In Stock Only</label>
+            <label class="filter-option"><input type="checkbox" id="filterDeals" /> Today's Deals Only</label>
+          </div>
+
+          <div class="filter-group">
+            <h3>Brands</h3>
+            <div id="brandFilterList" style="max-height:200px;overflow-y:auto;"></div>
+          </div>
+        </aside>
+
+        <!-- Results Area -->
+        <section aria-label="Search Results">
+          <div class="listing-toolbar">
+            <div>
+              <strong id="resultsSummary">Loading products...</strong>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <label for="sortSelect" style="font-size:0.86rem;font-weight:600;">Sort by:</label>
+              <select id="sortSelect" class="form-control" style="width:auto;">
+                <option value="popularity">Popularity</option>
+                <option value="price_asc">Price: Low to High</option>
+                <option value="price_desc">Price: High to Low</option>
+                <option value="rating">Customer Rating</option>
+                <option value="newest">Newest Arrivals</option>
+                <option value="discount">Biggest Discount</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="product-grid" id="listingGrid"></div>
+          <div class="pagination" id="paginationControls"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <div id="siteFooter"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/products.js"></script>
+</body>
+</html>

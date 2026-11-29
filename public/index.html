@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopSphere — Modern Marketplace</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div id="siteHeader"></div>
+
+  <main class="main-content">
+    <div class="container">
+      <!-- Hero Carousel -->
+      <section class="hero-carousel" aria-label="Featured Promotions">
+        <div class="hero-slides" id="heroSlides">
+          <div class="hero-slide">
+            <div>
+              <span class="hero-tag">New Season Tech</span>
+              <h1>Upgrade Your Workspace &amp; Everyday Gear</h1>
+              <p>Discover 4K monitors, ANC headphones, and ultrabooks with up to 35% off and free delivery above ₹499.</p>
+              <a href="/products.html?category=electronics" class="btn btn-primary btn-lg">Explore Electronics</a>
+            </div>
+            <div class="hero-img-box">
+              <svg width="360" height="220" viewBox="0 0 360 220" fill="none" role="img" aria-label="Modern electronics workspace">
+                <rect width="360" height="220" rx="16" fill="rgba(255,255,255,0.08)"/>
+                <rect x="65" y="34" width="230" height="135" rx="10" fill="#1e293b" stroke="#2dd4bf" stroke-width="2.5"/>
+                <rect x="80" y="48" width="200" height="106" rx="4" fill="#0f172a"/>
+                <circle cx="180" cy="101" r="28" fill="#0d9488" opacity="0.25"/>
+                <path d="M168 101l8 8 16-16" stroke="#2dd4bf" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M150 170h60l10 18h-80l10-18z" fill="#334155"/>
+              </svg>
+            </div>
+          </div>
+          <div class="hero-slide">
+            <div>
+              <span class="hero-tag">Limited Time</span>
+              <h1>Today's Deals — Save Big Across 10 Categories</h1>
+              <p>Use code <strong>SPHERE20</strong> at checkout for an extra 20% off orders above ₹2,000.</p>
+              <a href="/products.html?deals=true" class="btn btn-primary btn-lg">Shop Today's Deals</a>
+            </div>
+            <div class="hero-img-box">
+              <svg width="360" height="220" viewBox="0 0 360 220" fill="none" role="img" aria-label="Today's featured deals">
+                <rect width="360" height="220" rx="16" fill="rgba(255,255,255,0.08)"/>
+                <circle cx="180" cy="110" r="72" fill="#0d9488" opacity="0.22"/>
+                <rect x="115" y="65" width="130" height="90" rx="14" fill="#1e293b" stroke="#f59e0b" stroke-width="2.5"/>
+                <text x="180" y="108" text-anchor="middle" fill="#fbbf24" font-size="26" font-weight="800" font-family="Inter, sans-serif">UP TO 40%</text>
+                <text x="180" y="132" text-anchor="middle" fill="#e2e8f0" font-size="14" font-weight="600" font-family="Inter, sans-serif">SPHERE20 AT CHECKOUT</text>
+              </svg>
+            </div>
+          </div>
+          <div class="hero-slide">
+            <div>
+              <span class="hero-tag">Home &amp; Living</span>
+              <h1>Smart Kitchens, Cozy Homes</h1>
+              <p>Tri-ply cookware, espresso makers, and HEPA purifiers engineered for modern living.</p>
+              <a href="/products.html?category=home-kitchen" class="btn btn-primary btn-lg">Shop Home &amp; Kitchen</a>
+            </div>
+            <div class="hero-img-box">
+              <svg width="360" height="220" viewBox="0 0 360 220" fill="none" role="img" aria-label="Home and kitchen essentials">
+                <rect width="360" height="220" rx="16" fill="rgba(255,255,255,0.08)"/>
+                <path d="M180 42l85 65v75h-170v-75l85-65z" fill="#1e293b" stroke="#2dd4bf" stroke-width="2.5" stroke-linejoin="round"/>
+                <rect x="155" y="120" width="50" height="62" rx="4" fill="#0d9488" opacity="0.4"/>
+                <circle cx="180" cy="92" r="14" fill="#fbbf24" opacity="0.85"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="hero-controls" id="heroDots" aria-label="Slide controls"></div>
+      </section>
+
+      <!-- Categories -->
+      <section aria-labelledby="catHeading">
+        <div class="section-header">
+          <h2 class="section-title" id="catHeading">Shop by Category</h2>
+          <a href="/products.html" class="section-link">Browse All Products →</a>
+        </div>
+        <div class="category-grid" id="categoryGrid"></div>
+      </section>
+
+      <!-- Today's Deals -->
+      <section aria-labelledby="dealsHeading">
+        <div class="section-header">
+          <h2 class="section-title" id="dealsHeading">🔥 Today's Deals</h2>
+          <a href="/products.html?deals=true" class="section-link">See All Deals →</a>
+        </div>
+        <div class="product-grid" id="dealsGrid"></div>
+      </section>
+
+      <!-- Best Sellers -->
+      <section aria-labelledby="bestHeading">
+        <div class="section-header">
+          <h2 class="section-title" id="bestHeading">⭐ Best Sellers</h2>
+          <a href="/products.html?sort=popularity" class="section-link">View All →</a>
+        </div>
+        <div class="product-grid" id="bestSellersGrid"></div>
+      </section>
+
+      <!-- Recommended -->
+      <section aria-labelledby="recHeading">
+        <div class="section-header">
+          <h2 class="section-title" id="recHeading">✨ Recommended for You</h2>
+          <a href="/products.html?sort=rating" class="section-link">Top Rated →</a>
+        </div>
+        <div class="product-grid" id="recommendedGrid"></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="siteFooter"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/home.js"></script>
+</body>
+</html>
